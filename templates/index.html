@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{{ config.title }}{% endblock title %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Oliver Heck</h1>
+    <div class="bio">{{ section.content | safe }}</div>
+  </div>
+  <img class="hero-photo" src="/img/oliver23090901.jpg" alt="Oliver Heck">
+</section>
+
+{% set musik_s = get_section(path="musik/_index.md") %}
+{% set brett_s = get_section(path="brettspiel/_index.md") %}
+{% set fotos_s = get_section(path="fotos/_index.md") %}
+{% set all_pages = musik_s.pages | concat(with=brett_s.pages) | concat(with=fotos_s.pages) %}
+{% set recent = all_pages | sort(attribute="date") | reverse | slice(end=3) %}
+
+{% if recent %}
+<section class="recent">
+<div class="post-previews">
+    {% for page in recent %}
+    <article class="post-preview">
+      <header class="post-preview-header">
+        <a href="{{ page.permalink }}">{{ page.title }}</a>
+        {% if "musik/_index.md" in page.ancestors %}<span class="recent-section">Musik</span>
+        {% elif "brettspiel/_index.md" in page.ancestors %}<span class="recent-section">Brettspiel</span>
+        {% elif "fotos/_index.md" in page.ancestors %}<span class="recent-section">{{ page.extra.kategorie | default(value="Fotos") }}</span>
+        {% endif %}
+      </header>
+      {% if page.summary %}
+      <div class="post-preview-content">{{ page.summary | safe }}</div>
+      {% set rest = page.content | split(pat='<span id="continue-reading"></span>') | last | trim %}
+      {% if rest %}
+      <a href="{{ page.permalink }}" class="weiterlesen">Weiterlesen →</a>
+      {% endif %}
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock content %}

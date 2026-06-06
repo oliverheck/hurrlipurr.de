@@ -1,0 +1,4 @@
+<figure class="photo{% if float %} photo--float{% endif %}{% if wide %} photo--wide{% endif %}">
+  <img src="{{ page.path }}{{ src }}" alt="{{ alt | default(value='') }}">
+  {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>

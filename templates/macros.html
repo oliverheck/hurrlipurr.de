@@ -1,0 +1,18 @@
+{% macro datum(date) %}
+  {%- set d = date | date(format="%-d") -%}
+  {%- set m = date | date(format="%m") | int -%}
+  {%- set y = date | date(format="%Y") -%}
+  {%- if m == 1 %}{{ d }}. Januar {{ y }}
+  {%- elif m == 2 %}{{ d }}. Februar {{ y }}
+  {%- elif m == 3 %}{{ d }}. März {{ y }}
+  {%- elif m == 4 %}{{ d }}. April {{ y }}
+  {%- elif m == 5 %}{{ d }}. Mai {{ y }}
+  {%- elif m == 6 %}{{ d }}. Juni {{ y }}
+  {%- elif m == 7 %}{{ d }}. Juli {{ y }}
+  {%- elif m == 8 %}{{ d }}. August {{ y }}
+  {%- elif m == 9 %}{{ d }}. September {{ y }}
+  {%- elif m == 10 %}{{ d }}. Oktober {{ y }}
+  {%- elif m == 11 %}{{ d }}. November {{ y }}
+  {%- elif m == 12 %}{{ d }}. Dezember {{ y }}
+  {%- endif -%}
+{% endmacro %}

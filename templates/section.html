@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ section.title }} — {{ config.title }}{% endblock title %}
+
+{% block content %}
+<header class="section-header">
+  <h1>{{ section.title }}</h1>
+</header>
+
+{% if section.content %}
+<div class="section-content">{{ section.content | safe }}</div>
+{% endif %}
+
+{% if section.pages %}
+<div class="post-previews">
+  {% for page in section.pages %}
+  <article class="post-preview">
+    <header class="post-preview-header">
+      <a href="{{ page.permalink }}">{{ page.title }}</a>
+      {% if page.date %}
+      <time datetime="{{ page.date }}">{{ page.date | date(format="%d.%m.%Y") }}</time>
+      {% endif %}
+    </header>
+    {% if page.summary %}
+    <div class="post-preview-content">{{ page.summary | safe }}</div>
+    {% set rest = page.content | split(pat='<span id="continue-reading"></span>') | last | trim %}
+    {% if rest %}
+    <a href="{{ page.permalink }}" class="weiterlesen">Weiterlesen →</a>
+    {% endif %}
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="empty">Noch keine Beiträge.</p>
+{% endif %}
+{% endblock content %}
